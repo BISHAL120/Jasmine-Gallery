@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1125" viewBox="0 0 900 1125">
+<rect width="900" height="1125" fill="#F5E6D8"/>
+<circle cx="450" cy="470" r="190" fill="none" stroke="#B07D4F" stroke-width="3"/>
+<text x="450" y="485" font-family="Georgia,serif" font-size="54" fill="#3B2416" text-anchor="middle">Jasmine Gallery</text>
+<text x="450" y="730" font-family="Arial,sans-serif" font-size="34" letter-spacing="6" fill="#3B2416" text-anchor="middle">WOMEN'S COLLECTION</text>
+<text x="450" y="790" font-family="Arial,sans-serif" font-size="24" fill="#B07D4F" text-anchor="middle">Photo coming from Google Drive</text>
+</svg>

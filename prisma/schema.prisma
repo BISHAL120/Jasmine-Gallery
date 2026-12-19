@@ -1,0 +1,76 @@
+// Prisma + MongoDB Atlas notes:
+// - No SQL migrations: use `npx prisma db push` to sync the schema.
+// - IDs are Mongo ObjectIds. Atlas clusters are replica sets, which Prisma
+//   requires for transactions (we avoid transactions where possible).
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  slug      String    @unique
+  name      String
+  imageDriveId String?
+  products  Product[]
+  createdAt DateTime  @default(now())
+}
+
+model Product {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  slug           String   @unique
+  name           String
+  description    String
+  price          Int // Taka, whole number
+  compareAtPrice Int?
+  categoryId     String   @db.ObjectId
+  category       Category @relation(fields: [categoryId], references: [id])
+  categorySlug   String // denormalised for simple filtering
+  sizes          String[]
+  colors         String[]
+  imageDriveIds  String[] // Google Drive file IDs, "anyone with the link"
+  videoDriveId   String?
+  fallbackImage  String? // local /placeholders/*.svg until Drive assets exist
+  stock          Int      @default(0)
+  featured       Boolean  @default(false)
+  bestSeller     Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+type OrderItem {
+  productSlug String
+  name        String
+  price       Int
+  quantity    Int
+  size        String?
+  color       String?
+}
+
+model Order {
+  id            String      @id @default(auto()) @map("_id") @db.ObjectId
+  orderNumber   String      @unique
+  customerName  String
+  phone         String
+  address       String
+  area          String // "dhaka" | "outside"
+  items         OrderItem[]
+  subtotal      Int
+  deliveryCharge Int
+  total         Int
+  paymentMethod String      @default("COD")
+  status        String      @default("pending")
+  createdAt     DateTime    @default(now())
+}
+
+model Customer {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  phone     String   @unique
+  address   String?
+  createdAt DateTime @default(now())
+}
